@@ -58,10 +58,24 @@ body {
 }
 #prog i.c b {
   background: var(--w);
+  width: 0;
+  animation: fill var(--dur, 7s) linear forwards;
+}
+#prog i.d b {
+  width: 100%;
+}
+#prog.paused i.c b {
+  animation-play-state: paused;
+}
+@keyframes fill {
+  to {
+    width: 100%;
+  }
 }
 #stage {
   flex: 1;
   position: relative;
+  overflow: hidden;
 }
 
 .sl {
@@ -79,7 +93,7 @@ body {
   pointer-events: none;
   background: radial-gradient(circle at 80% 0, var(--nk), var(--k) 70%);
 }
-.on {
+.sl.on {
   opacity: 1;
   transform: none;
   pointer-events: auto;
