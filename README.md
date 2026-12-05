@@ -2,7 +2,7 @@
 
 A mobile-friendly, interactive recap of a WhatsApp group chat. The presentation turns chat-export statistics into a series of animated slides.
 
-![Screenshot of the JW Friends Wrapped opening slide](./Screenshot%20%2844%29.png)
+<img src="./Screenshot%20%2844%29.png" alt="JW Friends Wrapped opening slide" width="200" style="margin-left: 20px;">
 
 ## Features
 
