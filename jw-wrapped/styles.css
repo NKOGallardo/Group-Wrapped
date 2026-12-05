@@ -1,0 +1,272 @@
+:root {
+  --k: #000;
+  --dk: #121212;
+  --ch: #292929;
+  --dg: #2c2c2c;
+  --mg: #3c3c3c;
+  --g: #505050;
+  --s: #9f9f9f;
+  --b: #4a6da7;
+  --lb: #9fb9e3;
+  --w: #fff;
+  --nk: #202020;
+  --dc: #1a1a1a;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  height: 100%;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  height: 100%;
+  background: var(--k);
+  color: var(--w);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+#app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-width: 760px;
+  margin: auto;
+}
+#prog {
+  display: flex;
+  gap: 3px;
+  padding: 12px 16px 0;
+}
+#prog i {
+  flex: 1;
+  height: 3px;
+  background: var(--mg);
+  border-radius: 2px;
+  overflow: hidden;
+}
+#prog i.d b,
+#prog i.c b {
+  display: block;
+  height: 100%;
+  background: var(--lb);
+}
+#prog i.c b {
+  background: var(--w);
+}
+#stage {
+  flex: 1;
+  position: relative;
+}
+
+.sl {
+  position: absolute;
+  inset: 0;
+  padding: 28px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: 0.45s;
+  pointer-events: none;
+  background: radial-gradient(circle at 80% 0, var(--nk), var(--k) 70%);
+}
+.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.sl.pv {
+  transform: translateX(-40px);
+}
+.k {
+  color: var(--lb);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(40px, 10vw, 76px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: clamp(26px, 6vw, 38px);
+  line-height: 1.05;
+}
+.big {
+  font-size: clamp(64px, 19vw, 140px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--lb);
+}
+.sub {
+  color: var(--s);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.a {
+  color: var(--lb);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--dc);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.row .n {
+  width: 22px;
+  color: var(--s);
+  font-weight: 700;
+}
+.row .nm {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row .v {
+  color: var(--lb);
+  font-weight: 700;
+}
+.bar {
+  height: 6px;
+  background: var(--mg);
+  border-radius: 3px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.bar b {
+  display: block;
+  height: 100%;
+  background: var(--b);
+  border-radius: 3px;
+  width: 0;
+  transition: 1s 0.2s;
+}
+.on .bar b {
+  width: var(--w);
+}
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 150px;
+}
+.chart div {
+  flex: 1;
+  background: var(--b);
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+  cursor: pointer;
+  position: relative;
+  transition: 0.3s;
+}
+.chart div:hover,
+.chart div.sel {
+  background: var(--lb);
+}
+.lbls {
+  display: flex;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--s);
+}
+.lbls span {
+  flex: 1;
+  text-align: center;
+}
+.card {
+  background: var(--dg);
+  border-radius: 16px;
+  padding: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.chip {
+  display: inline-block;
+  padding: 7px 12px;
+  margin: 3px 3px 0 0;
+  border-radius: 99px;
+  background: var(--ch);
+  color: var(--w);
+  font-size: 13px;
+  cursor: pointer;
+  border: 0;
+}
+.chip.sel {
+  background: var(--b);
+}
+.st {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--w);
+}
+details {
+  background: var(--dc);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  color: var(--lb);
+}
+.btn {
+  background: var(--lb);
+  color: var(--k);
+  border: 0;
+  border-radius: 99px;
+  padding: 11px 18px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 14px;
+}
+#nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px 14px;
+}
+#nav button {
+  background: var(--ch);
+  color: var(--w);
+  border: 0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  font-size: 20px;
+}
+#nav button:disabled {
+  opacity: 0.3;
+}
+#nav span {
+  color: var(--s);
+  font-size: 12px;
+}
+.pop {
+  animation: p 0.8s both;
+}
+@keyframes p {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
